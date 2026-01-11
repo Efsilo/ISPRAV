@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ученики и их учителя</title>
+    <style>
+        .student { border: 1px solid #ccc; padding: 15px; margin: 10px; }
+        .teachers { margin-left: 20px; color: #555; }
+    </style>
+</head>
+<body>
+    <h1>Список учеников</h1>
+
+    {% for student in students %}
+    <div class="student">
+        <h2>{{ student.name }} ({{ student.group }})</h2>
+
+        <div class="teachers">
+            <h3>Учителя:</h3>
+            {% if student.teachers.all %}
+                <ul>
+                {% for teacher in student.teachers.all %}
+                    <li>{{ teacher.name }} - {{ teacher.subject }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>У ученика нет учителей</p>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p>Нет учеников в базе</p>
+    {% endfor %}
+</body>
+</html>
